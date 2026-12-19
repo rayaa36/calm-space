@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7C6FE0">
+<meta name="description" content="Calm Space: a private, offline-first distraction tool that helps you wait out an urge for 10 minutes. English and Bahasa Indonesia, crisis lines for 8 countries.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Calm Space</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript>Calm Space needs JavaScript to run.</noscript>
+<div class="wrap">
+  <div class="top">
+    <button id="langBtn" aria-label="Language">EN</button>
+    <button id="themeBtn" aria-label="Theme">🌙</button>
+    <button id="exitBtn" data-i18n="exit"></button>
+  </div>
+
+  <div id="timerBar"><button id="timerReset" data-i18n="reset"></button><b id="timerTxt">10:00</b><span id="timerMsg"></span></div>
+
+  <div id="screen-home">
+    <h1>🫧 Calm Space</h1>
+    <p class="tag" data-i18n="tag"></p>
+    <div class="disclaimer" data-i18n-html="disc"></div>
+    <div class="card">
+      <button class="big-btn" id="shuffleBtn" data-i18n="need"></button>
+      <button class="ghost-btn" id="planBtn" data-i18n="plan"></button>
+      <div class="mood-row" id="moodRow"><button data-mood="😢">😢</button><button data-mood="😟">😟</button><button data-mood="😐">😐</button><button data-mood="🙂">🙂</button><button data-mood="😄">😄</button></div>
+      <p class="tag" style="margin-top:8px" data-i18n="mood"></p>
+    </div>
+  </div>
+
+  <div id="screen-activity" class="hidden">
+    <div class="card">
+      <span class="activity-title" id="activityTitle"></span>
+      <div id="activityBody"></div>
+      <div style="margin-top:14px">
+        <button class="ghost-btn" id="shuffleAgainBtn" data-i18n="again"></button>
+        <button class="ghost-btn" id="backHomeBtn" data-i18n="back"></button>
+      </div>
+      <p class="tag" style="margin:14px 0 0"><span id="helpedQ" data-i18n="helpedQ"></span>
+        <button class="ghost-btn" id="yesBtn" style="margin-top:0">👍</button><button class="ghost-btn" id="noBtn" style="margin-top:0">👎</button></p>
+    </div>
+  </div>
+
+  <button class="help-fab" id="helpFab" data-i18n="help"></button>
+
+  <div class="modal-overlay hidden" id="helpModal"><div class="modal">
+    <h3 data-i18n="helpTitle"></h3>
+    <div id="myPlanView"></div>
+    <p class="tag" style="margin:12px 0 4px"><b data-i18n="hotlines"></b></p>
+    <div id="hotlineList"></div>
+    <p class="tag" style="margin-top:12px" data-i18n-html="other"></p>
+    <button class="ghost-btn" id="closeHelp" data-i18n="close"></button>
+  </div></div>
+
+  <div class="modal-overlay hidden" id="planModal"><div class="modal">
+    <h3 data-i18n="planTitle"></h3>
+    <p class="tag" data-i18n="planHint"></p>
+    <input type="text" id="n1" data-i18n-ph="name"><input type="tel" id="p1" data-i18n-ph="phone">
+    <input type="text" id="n2" data-i18n-ph="name"><input type="tel" id="p2" data-i18n-ph="phone">
+    <textarea id="things" data-i18n-ph="things"></textarea>
+    <button class="ghost-btn on" id="savePlan" data-i18n="save"></button>
+    <button class="ghost-btn" id="closePlan" data-i18n="close"></button>
+  </div></div>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
